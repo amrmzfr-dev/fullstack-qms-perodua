@@ -1,9 +1,0 @@
-[
-  {"type":"decision","content":"anonymous queue uses device_token bookings no external_user_id","tags":["schema","mobile"],"files":["infra/postgres/init.sql"],"date":"2026-05-13"},
-  {"type":"decision","content":"bookings and car-models proxied via nginx to queue branch","tags":["infra","api"],"files":["infra/nginx/nginx.conf"],"date":"2026-05-13"},
-  {"type":"decision","content":"Flutter queue flow dark theme ThemeMode.system AppTokensDark","tags":["mobile","flutter"],"files":["apps/mobile/lib/theme/app_theme.dart"],"date":"2026-05-13"},
-  {"type":"decision","content":"ApiService uses mock branches cars tickets 300ms delay offline","tags":["mobile","flutter"],"files":["apps/mobile/lib/services/api_service.dart"],"date":"2026-05-13"},
-  {"type":"decision","content":"perodua_qms_v4 prototype UI shell tabs named routes","tags":["mobile","flutter"],"files":["apps/mobile/lib/main.dart"],"date":"2026-05-14"},
-  {"type":"task","content":"replace Flutter ApiService mocks with real HTTP client","tags":["mobile","api"],"files":["apps/mobile/lib/services/api_service.dart"],"date":"2026-05-13"},
-  {"type":"fact","content":"job-service bays jobs technicians wired via nginx docker","tags":["jobs","infra"],"files":["services/job-service"],"date":"2026-05-15"}
-]
