@@ -1,14 +1,29 @@
 name: staff-dashboard
+
 on:
   push:
     paths:
       - "apps/staff-dashboard/**"
+      - ".github/workflows/staff-dashboard.yml"
   pull_request:
     paths:
       - "apps/staff-dashboard/**"
+      - ".github/workflows/staff-dashboard.yml"
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/staff-dashboard
     steps:
       - uses: actions/checkout@v4
-      - run: echo 'TODO build and test staff-dashboard'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/staff-dashboard/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build

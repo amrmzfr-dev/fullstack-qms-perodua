@@ -1,14 +1,27 @@
 name: admin-portal
+
 on:
   push:
     paths:
       - "apps/admin-portal/**"
+      - ".github/workflows/admin-portal.yml"
   pull_request:
     paths:
       - "apps/admin-portal/**"
+      - ".github/workflows/admin-portal.yml"
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/admin-portal
     steps:
       - uses: actions/checkout@v4
-      - run: echo 'TODO build and test admin-portal'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: npm install
+      - name: Build
+        run: npm run build

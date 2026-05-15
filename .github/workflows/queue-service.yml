@@ -1,14 +1,26 @@
 name: queue-service
+
 on:
   push:
     paths:
       - "services/queue-service/**"
+      - ".github/workflows/queue-service.yml"
   pull_request:
     paths:
       - "services/queue-service/**"
+      - ".github/workflows/queue-service.yml"
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo 'TODO build and test queue-service'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Vet
+        working-directory: services/queue-service
+        run: go vet ./...
+      - name: Test
+        working-directory: services/queue-service
+        run: go test ./...
