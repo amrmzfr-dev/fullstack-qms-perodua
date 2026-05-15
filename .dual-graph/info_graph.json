@@ -1,0 +1,42 @@
+{
+  "root": "C:\\Users\\ASUS\\Desktop\\Company-Projects\\mobile-qms-perodua",
+  "node_count": 1,
+  "edge_count": 4,
+  "file_count": 1,
+  "symbol_count": 0,
+  "nodes": [
+    {
+      "id": "CLAUDE.md",
+      "kind": "file",
+      "path": "CLAUDE.md",
+      "ext": ".md",
+      "size": 4057,
+      "keywords": [],
+      "content": "\ufeff<!-- dgc-policy-v11 -->\n# Dual-Graph Context Policy\n\nThis project uses a local dual-graph MCP server for efficient context retrieval.\n\n## MANDATORY: Adaptive graph_continue rule\n\n**Call `graph_continue` ONLY when you do NOT already know the relevant files.**\n\n### Call `graph_continue` when:\n- This is the first message of a new task / conversation\n- The task shifts to a completely different area of the codebase\n- You need files you haven't read yet in this session\n\n### SKIP `graph_continue` when:\n- You already identified the relevant files earlier in this conversation\n- You are doing follow-up work on files already read (verify, refactor, test, docs, cleanup, commit)\n- The task is pure text (writing a commit message, summarising, explaining)\n\n**If skipping, go directly to `graph_read` on the already-known `file::symbol`.**\n\n## When you DO call graph_continue\n\n1. **If `graph_continue` returns `needs_project=true`**: call `graph_scan` with `pwd`. Do NOT ask the user.\n\n2. **If `graph_continue` returns `skip=true`**: fewer than 5 files  - read only specifically named files.\n\n3. **Read `recommended_files`** using `graph_read`.\n   - Always use `file::symbol` notation (e.g. `src/auth.ts::handleLogin`)  - never read whole files.\n   - `recommended_files` entries that already contain `::` must be passed verbatim.\n\n4. **Obey confidence caps:**\n   - `confidence=high` -> Stop. Do NOT grep or explore further.\n   - `confidence=medium` -> `fallback_rg` at most `max_supplementary_greps` times, then `graph_read` at most `max_supplementary_files` more symbols. Stop.\n   - `confidence=low` -> same as medium. Stop.\n\n## Session State (compact, update after every turn)\n\nMaintain a short JSON block in your working memory. Update it after each turn:\n\n```json\n{\n  \"files_identified\": [\"path/to/file.py\"],\n  \"symbols_changed\": [\"module::function\"],\n  \"fix_applied\": true,\n  \"features_added\": [\"description\"],\n  \"open_issues\": [\"one-line note\"]\n}\n```\n\nUse this state  - not prose summaries  - to remember what's been done across turns.\n\n## Token Usage\n\nA `token-counter` MCP is available for tracking live token usage.\n\n- Before reading a large file: `count_tokens({text: \"<content>\"})` to check cost first.\n- To show running session cost: `get_session_stats()`\n- To log completed task: `log_usage({input_tokens: N, output_tokens: N, description: \"task\"})`\n\n## Rules\n\n- Do NOT use `rg`, `grep`, or bash file exploration before calling `graph_continue` (when required).\n- Do NOT do broad/recursive exploration at any confidence level.\n- `max_supplementary_greps` and `max_supplementary_files` are hard caps  - never exceed them.\n- Do NOT call `graph_continue` more than once per turn.\n- Always use `file::symbol` notation with `graph_read`  - never bare filenames.\n- After edits, call `graph_register_edit` with changed files using `file::symbol` notation.\n\n## Context Store\n\nWhenever you make a decision, identify a task, note a next step, fact, or blocker during a conversation, append it to `.dual-graph/context-store.json`.\n\n**Entry format:**\n```json\n{\"type\": \"decision|task|next|fact|blocker\", \"content\": \"one sentence max 15 words\", \"tags\": [\"topic\"], \"files\": [\"relevant/file.ts\"], \"date\": \"YYYY-MM-DD\"}\n```\n\n**To append:** Read the file -> add the new entry to the array -> Write it back -> call `graph_register_edit` on `.dual-graph/context-store.json`.\n\n**Rules:**\n- Only log things worth remembering across sessions (not every minor detail)\n- `content` must be under 15 words\n- `files` lists the files this decision/task relates to (can be empty)\n- Log immediately when the item arises  - not at session end\n\n## Session End\n\nWhen the user signals they are done (e.g. \"bye\", \"done\", \"wrap up\", \"end session\"), proactively update `CONTEXT.md` in the project root with:\n- **Current Task**: one sentence on what was being worked on\n- **Key Decisions**: bullet list, max 3 items\n- **Next Steps**: bullet list, max 3 items\n\nKeep `CONTEXT.md` under 20 lines total. Do NOT summarize the full conversation  - only what's needed to resume next session.\n",
+      "summary": "\ufeff<!-- dgc-policy-v11 -->.",
+      "file_hash": "d040b374"
+    }
+  ],
+  "edges": [
+    {
+      "from": "CLAUDE.md",
+      "to": "src/auth.ts",
+      "rel": "references"
+    },
+    {
+      "from": "CLAUDE.md",
+      "to": "path/to/file.py",
+      "rel": "references"
+    },
+    {
+      "from": "CLAUDE.md",
+      "to": "dual-graph/context-store.js",
+      "rel": "references"
+    },
+    {
+      "from": "CLAUDE.md",
+      "to": "relevant/file.ts",
+      "rel": "references"
+    }
+  ]
+}

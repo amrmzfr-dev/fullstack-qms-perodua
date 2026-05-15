@@ -1,0 +1,14 @@
+name: staff-dashboard
+on:
+  push:
+    paths:
+      - "apps/staff-dashboard/**"
+  pull_request:
+    paths:
+      - "apps/staff-dashboard/**"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "TODO: build & test staff-dashboard"

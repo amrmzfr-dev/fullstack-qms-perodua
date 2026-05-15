@@ -1,0 +1,19 @@
+name: job-service
+on:
+  push:
+    paths:
+      - "services/job-service/**"
+  pull_request:
+    paths:
+      - "services/job-service/**"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Test
+        working-directory: services/job-service
+        run: go test ./...

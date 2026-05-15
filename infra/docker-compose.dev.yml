@@ -1,0 +1,37 @@
+# Run with: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+services:
+  queue-service:
+    environment:
+      GIN_MODE: debug
+    volumes:
+      - ../services/queue-service:/src
+      # TODO: wire air for hot reload in container
+    ports:
+      - "8081:8081"
+
+  notification-service:
+    environment:
+      GIN_MODE: debug
+    volumes:
+      - ../services/notification-service:/src
+      # TODO: wire air for hot reload in container
+    ports:
+      - "8082:8082"
+
+  branch-service:
+    environment:
+      GIN_MODE: debug
+    volumes:
+      - ../services/branch-service:/src
+      # TODO: wire air for hot reload in container
+    ports:
+      - "8083:8083"
+
+  analytics-service:
+    environment:
+      GIN_MODE: debug
+    volumes:
+      - ../services/analytics-service:/src
+      # TODO: wire air for hot reload in container
+    ports:
+      - "8084:8084"
